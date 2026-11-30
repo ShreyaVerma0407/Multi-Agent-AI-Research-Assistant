@@ -1,7 +1,7 @@
 // Edit this file to change the backend URL or the agent list.
 
 window.APP_CONFIG = {
-  API_BASE: "http://127.0.0.1:8000", // your backend
+  API_BASE: (window.BACKEND_URL || "").replace(/\/$/, ""), // your backend
   POLL_INTERVAL_MS: 2000,            // how often to poll a running job
   HEALTH_INTERVAL_MS: 10000          // how often to check the backend is up
 };
