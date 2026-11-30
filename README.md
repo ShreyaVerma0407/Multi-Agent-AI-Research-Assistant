@@ -1,14 +1,8 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Poppins&weight=700&size=55&pause=1000&color=00BFFF&center=true&vCenter=true&width=700&repeat=false&lines=Multi-Agent AI Research Assistant" />
+<img src="https://readme-typing-svg.herokuapp.com?font=Poppins&weight=700&size=55&pause=1000&color=00BFFF&center=true&vCenter=true&width=700&repeat=false&lines=Multi-Agent+AI+Research+Assistant" alt="Multi-Agent AI Research Assistant" />
 
-### *Multi-Agent AI Research Assistant*
-
-<p align="center">
-  <b>Multi-Agent AI Research Assistant</b>>
-</p>
-
-*A team of four AI agents that research a topic together, using real academic papers from arXiv, and write a referenced report*
+*A team of four AI agents that research a topic together, using real academic papers from arXiv, and write a referenced report.*
 
 </div>
 
