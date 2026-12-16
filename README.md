@@ -9,7 +9,7 @@
 ## What the title means
 
 - **Multi-Agent:** the work is split between four specialised AI agents. Each has one job, and each passes its result to the next, like a small research team.
-- **AI:** each agent is powered by a large language model (Llama 3.3 70B, served by Groq).
+- **AI:** each agent is powered by a large language model (GPT-OSS 120B, served by Groq).
 - **Research Assistant:** you give it a topic. It finds real papers, analyses them, checks the claims and writes a structured report. It helps you research; it does not replace reading the sources.
 
 ## Contents
@@ -31,7 +31,7 @@
 - Real papers from the free arXiv API (no API key needed): title, authors, abstract, date, categories, DOI and links.
 - A nine-section report that cites papers as `[1]`, `[2]`, and so on.
 - The References section is built by program code from arXiv data, so the model cannot invent references.
-- The Fact Checker is told it has no internet access, so it labels claims by consistency and never claims external verification. Unverified claims stay marked `[Needs verification]`.
+- The Fact Checker is told it has no internet access, so it checks cited claims against abstracts and never claims external verification. Unverified claims stay marked `[Needs verification]`.
 - A web interface in plain HTML, CSS and JavaScript, with five pages: Dashboard, New Research, Agent Workspace, Research Papers and Final Report.
 - The Agent Workspace shows each agent's real status. Nothing is simulated, and empty states are shown until the backend reports progress.
 - A FastAPI backend that runs jobs in the background while the page checks their status.
@@ -46,7 +46,7 @@ flowchart LR
     UI["Web UI<br/>HTML, CSS, JavaScript"] -->|"POST /api/research<br/>GET status every 2 s"| API["FastAPI backend<br/>api.py"]
     API -->|"1. search"| ARX["arXiv API<br/>export.arxiv.org"]
     API -->|"2. run crew"| CREW["CrewAI crew<br/>4 agents, sequential"]
-    CREW -->|"prompts"| LLM["Groq<br/>Llama 3.3 70B"]
+    CREW -->|"prompts"| LLM["Groq<br/>GPT-OSS 120B"]
     API -->|"3. save"| OUT[("outputs/<br/>Markdown report")]
 ```
 
@@ -115,7 +115,7 @@ The client uses only the Python standard library. It waits 3 seconds between req
 |---|---|
 | Language | Python 3.10 or newer |
 | Agents | CrewAI |
-| LLM | Groq, `groq/llama-3.3-70b-versatile`, through LiteLLM |
+| LLM | Groq, `groq/openai/gpt-oss-120b`, through LiteLLM |
 | Papers | arXiv API |
 | Backend | FastAPI and Uvicorn |
 | Frontend | HTML, CSS, vanilla JavaScript (no frameworks) |
@@ -180,6 +180,7 @@ Copy-Item .env.example .env
 ```text
 GROQ_API_KEY=your_key_here
 ALLOWED_ORIGINS=http://127.0.0.1:5500,http://localhost:5500
+TAVILY_API_KEY=optional_tavily_key
 ```
 
 `.env` is git-ignored, so your key is never committed.
@@ -285,7 +286,7 @@ python main.py              # the full four-agent pipeline
 ## Limitations
 
 - Papers come from arXiv only, and the agents read abstracts, not full texts.
-- The Fact Checker has no internet access. It checks consistency and general knowledge, not external sources.
+- The Fact Checker has no internet access. It checks claims against paper abstracts, consistency and general knowledge, not full texts or other external sources.
 - The language model can still misattribute a citation number. Check cited claims against the real papers.
 - Jobs are kept in memory, one at a time, so a server restart loses a running job.
 - Groq's free tier can rate-limit long runs.

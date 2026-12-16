@@ -7,9 +7,9 @@ def create_research_task(agent: Agent) -> Task:
     return Task(
         description=(
             "Research the topic: {topic}\n\n"
-            "Below are real papers retrieved from arXiv. Use them as your "
+            "Below are sources retrieved from arXiv and scholarly websites. Use them as your "
             "primary evidence and cite them by number, like [1] or [2][4].\n\n"
-            "=== ARXIV PAPERS ===\n{papers}\n=== END OF PAPERS ===\n\n"
+            "=== SOURCES ===\n{papers}\n=== END OF PAPERS ===\n\n"
             "Produce a detailed research overview with these sections:\n"
             "1. Topic Overview\n"
             "2. Important Concepts\n"

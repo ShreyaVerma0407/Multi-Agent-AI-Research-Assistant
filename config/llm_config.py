@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 # Load variables from the .env file in the project root
 load_dotenv()
 
-DEFAULT_MODEL = "llama-3.3-70b-versatile"
+DEFAULT_MODEL = "openai/gpt-oss-120b"
 
 
 class ConfigError(Exception):

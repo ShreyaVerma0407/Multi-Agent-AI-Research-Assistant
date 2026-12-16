@@ -11,7 +11,7 @@ window.AGENTS = [
   {
     key: "researcher", name: "Research Agent", role: "Source discovery",
     color: "#10B981", rgb: "16,185,129", icon: "search",
-    responsibility: "Explores the topic, studies the retrieved arXiv papers and drafts the research overview."
+    responsibility: "Explores the topic, studies the retrieved sources and drafts the research overview."
   },
   {
     key: "literature_analyst", name: "Analysis Agent", role: "Literature analysis",

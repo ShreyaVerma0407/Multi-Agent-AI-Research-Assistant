@@ -46,7 +46,7 @@
           <div class="hero-copy">
             <span class="eyebrow">Multi-agent research platform</span>
             <h1>Welcome to your <span class="grad">research command center</span></h1>
-            <p>Four specialized AI agents collaborate in sequence: discovering papers on arXiv, analyzing the literature, checking claims and writing a structured, referenced report.</p>
+            <p>Four specialized AI agents collaborate in sequence: discovering papers on arXiv and scholarly sites, analyzing the literature, checking claims and writing a structured, referenced report.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#new"><span data-icon="plus"></span>New Research</a>
               <a class="btn btn-ghost" href="#workspace"><span data-icon="workflow"></span>Open Workspace</a>
@@ -64,7 +64,7 @@
         <h2 class="section-title">Project overview</h2>
         <div class="stat-grid">
           <div class="stat glass"><span class="stat-ico" data-icon="workflow"></span><span class="k">Agents</span><span class="v">4</span><span class="s">Sequential pipeline</span></div>
-          <div class="stat glass"><span class="stat-ico" data-icon="papers"></span><span class="k">Paper source</span><span class="v">arXiv</span><span class="s">Free API, no key</span></div>
+          <div class="stat glass"><span class="stat-ico" data-icon="papers"></span><span class="k">Paper source</span><span class="v">arXiv + Tavily</span><span class="s">Tavily needs a key</span></div>
           <div class="stat glass"><span class="stat-ico" data-icon="bolt"></span><span class="k">LLM</span><span class="v">Groq</span><span class="s">Orchestrated by CrewAI</span></div>
           <div class="stat glass"><span class="stat-ico" data-icon="check"></span><span class="k">Backend</span><span class="v" id="statBackend">Checking…</span><span class="s" id="statBackendSub"></span></div>
         </div>
@@ -86,7 +86,7 @@
         <header class="page-head">
           <span class="eyebrow">New research</span>
           <h1>What should the agents investigate?</h1>
-          <p>Enter a topic. The backend retrieves papers from arXiv, then the four agents run one after another.</p>
+          <p>Enter a topic. The backend retrieves papers from arXiv and the web, then the four agents run one after another.</p>
         </header>
 
         <div class="two-col">
@@ -156,14 +156,14 @@
       <section class="page" id="page-papers" data-page="papers">
         <header class="page-head">
           <span class="eyebrow">Research papers</span>
-          <h1>Retrieved from arXiv</h1>
+          <h1>Retrieved sources</h1>
           <p id="paperCount">No papers yet.</p>
         </header>
         <div class="paper-grid" id="paperGrid"></div>
         <div class="empty glass" id="papersEmpty">
           <span class="empty-ico" data-icon="papers"></span>
           <h3>No papers retrieved</h3>
-          <p>Papers appear here once a research run retrieves them from arXiv.</p>
+          <p>Papers appear here once a research run retrieves them.</p>
           <a class="btn btn-ghost" href="#new">Start a research run</a>
         </div>
       </section>
