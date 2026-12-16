@@ -50,6 +50,7 @@ class Paper:
     abs_url: str = ""
     pdf_url: str = ""
     relevance: float = 0.0
+    source: str = "arXiv"
 
 
 # ---------------------------------------------------------------- helpers
@@ -234,13 +235,21 @@ def search_arxiv(
 def format_papers_for_prompt(papers: List[Paper], max_abstract_chars: int = 700) -> str:
     """Plain-text block of numbered papers for agent prompts."""
     if not papers:
-        return "No papers were retrieved from arXiv for this topic."
+        return "No papers were retrieved for this topic."
 
     blocks = []
     for i, p in enumerate(papers, start=1):
         abstract = p.abstract
         if len(abstract) > max_abstract_chars:
             abstract = abstract[:max_abstract_chars].rsplit(" ", 1)[0] + " ..."
+        if p.source != "arXiv":
+            blocks.append(
+                f"[{i}] {p.title}\n"
+                f"Source: {p.source} (may not be peer reviewed)\n"
+                f"Link: {p.abs_url}\n"
+                f"Excerpt (not the full abstract): {abstract}"
+            )
+            continue
         blocks.append(
             f"[{i}] {p.title}\n"
             f"Authors: {', '.join(p.authors[:6])}{' et al.' if len(p.authors) > 6 else ''}\n"
@@ -254,10 +263,13 @@ def format_papers_for_prompt(papers: List[Paper], max_abstract_chars: int = 700)
 def format_references_markdown(papers: List[Paper]) -> str:
     """Markdown reference list built from real API data (no LLM involved)."""
     if not papers:
-        return "_No arXiv papers were retrieved for this topic._"
+        return "_No papers were retrieved for this topic._"
 
     lines = []
     for i, p in enumerate(papers, start=1):
+        if p.source != "arXiv":
+            lines.append(f"[{i}] {p.title}. Web source. [Link]({p.abs_url})")
+            continue
         authors = ", ".join(p.authors[:6]) + (" et al." if len(p.authors) > 6 else "")
         year = p.published[:4] if p.published != "Unknown" else "n.d."
         line = f"[{i}] {authors} ({year}). {p.title}. arXiv:{p.arxiv_id}. [Abstract]({p.abs_url}) | [PDF]({p.pdf_url})"

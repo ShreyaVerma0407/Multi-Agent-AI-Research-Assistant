@@ -9,9 +9,9 @@ def create_literature_task(agent: Agent, context: List[Task]) -> Task:
     return Task(
         description=(
             "Produce a literature analysis for the topic: {topic}\n\n"
-            "Use the research findings in the context AND the arXiv papers "
+            "Use the research findings in the context AND the sources "
             "below.\n\n"
-            "=== ARXIV PAPERS ===\n{papers}\n=== END OF PAPERS ===\n\n"
+            "=== SOURCES ===\n{papers}\n=== END OF PAPERS ===\n\n"
             "Include these sections:\n"
             "1. Major Themes\n"
             "2. Common Findings Across Papers (cite numbers, e.g. [1][3])\n"

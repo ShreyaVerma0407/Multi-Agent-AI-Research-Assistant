@@ -14,11 +14,10 @@ from agents.report_writer import create_report_writer
 from agents.researcher import create_researcher
 from config.llm_config import ConfigError, get_llm
 from services.arxiv_client import (
-    ArxivError,
     format_papers_for_prompt,
     format_references_markdown,
-    search_arxiv,
 )
+from services.paper_search import search_papers
 from tasks.fact_check_task import create_fact_check_task
 from tasks.literature_task import create_literature_task
 from tasks.report_task import create_report_task
@@ -108,24 +107,21 @@ def explain_error(e: Exception) -> str:
 def fetch_papers(topic: str):
     """Fetch arXiv papers. Never stops the workflow if arXiv fails."""
 
-    print("\n[Phase 2] Searching arXiv for papers...")
+    print("\n[Phase 2] Searching arXiv and the web for papers...")
 
-    try:
-        papers = search_arxiv(topic, max_results=8)
+    papers, warnings = search_papers(topic, max_results=8)
 
-    except ArxivError as e:
-        print(f"[ARXIV WARNING] {e}")
-        print("Continuing without papers (report will say none were retrieved).")
-        return []
+    for warning in warnings:
+        print(f"[SEARCH WARNING] {warning}")
 
     if not papers:
-        print("[ARXIV WARNING] No relevant papers found. Continuing without papers.")
+        print("[SEARCH WARNING] No relevant papers found. Continuing without papers.")
 
     else:
         print(f"[Phase 2] Retrieved {len(papers)} relevant papers:")
 
         for i, p in enumerate(papers, start=1):
-            print(f"  [{i}] {p.title} ({p.published})")
+            print(f"  [{i}] {p.title} ({p.source}, {p.published})")
 
     return papers
 

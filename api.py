@@ -21,11 +21,10 @@ from pydantic import BaseModel
 from config.llm_config import ConfigError, get_llm
 from main import build_crew, explain_error, save_report
 from services.arxiv_client import (
-    ArxivError,
     format_papers_for_prompt,
     format_references_markdown,
-    search_arxiv,
 )
+from services.paper_search import search_papers
 
 # Keys must match AGENTS[].key in frontend/js/config.js (pipeline order)
 AGENT_KEYS = ["researcher", "literature_analyst", "fact_checker", "report_writer"]
@@ -51,7 +50,8 @@ MAX_JOBS = 20
 app = FastAPI(title="Agentic Research Assistant API")
 app.add_middleware(
     CORSMiddleware,
-   allow_origins=[o.strip() for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()],
+   allow_origins=[o.strip() for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()]
+    or FRONTEND_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -139,20 +139,18 @@ def _run_job(job_id: str, topic: str, description: str) -> None:
     try:
         with _job(job_id) as j:
             j["status"] = "running"
-            _set_agent(j, "researcher", "running", "Retrieving papers from arXiv…")
-            _event(j, f"Searching arXiv for: {topic}", "researcher")
+            _set_agent(j, "researcher", "running", "Retrieving papers…")
+            _event(j, f"Searching for papers on: {topic}", "researcher")
 
-        # --- Phase 2: arXiv retrieval (never aborts the run) ---
-        papers = []
-        try:
-            papers = search_arxiv(topic, max_results=8)
-            note = (
-                f"Retrieved {len(papers)} relevant papers from arXiv"
-                if papers
-                else "No relevant arXiv papers found; continuing without papers"
-            )
-        except ArxivError as e:
-            note = f"arXiv unavailable ({e}); continuing without papers"
+        # --- Phase 2: paper retrieval (never aborts the run) ---
+        papers, warnings = search_papers(topic, max_results=8)
+        note = (
+            f"Retrieved {len(papers)} relevant sources"
+            if papers
+            else "No relevant papers found; continuing without papers"
+        )
+        if warnings:
+            note += f" ({'; '.join(warnings)})"
 
         with _job(job_id) as j:
             j["papers"] = [asdict(p) for p in papers]

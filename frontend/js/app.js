@@ -48,6 +48,7 @@
       published: p.published || p.date || "",
       categories: Array.isArray(p.categories) ? p.categories : [],
       doi: p.doi || null,
+      source: p.source || "",
       absUrl: safeUrl(p.abs_url || p.url),
       pdfUrl: safeUrl(p.pdf_url)
     };
@@ -88,7 +89,7 @@
 
   function buildNextList() {
     $("#nextList").innerHTML =
-      `<li><span class="badge-n" style="--c:#60A5FA;--c-rgb:96,165,250">0</span><div><b>arXiv retrieval</b>Relevant papers are fetched for your topic.</div></li>` +
+      `<li><span class="badge-n" style="--c:#60A5FA;--c-rgb:96,165,250">0</span><div><b>Paper retrieval</b>Relevant papers are fetched for your topic.</div></li>` +
       AGENTS.map((a, i) => `
         <li><span class="badge-n" style="--c:${a.color};--c-rgb:${a.rgb}">${i + 1}</span>
         <div><b>${a.name}</b>${a.role}</div></li>`).join("");
@@ -234,9 +235,10 @@
     $("#paperGrid").innerHTML = state.papers.map((p, i) => {
       const authors = p.authors.slice(0, 6).join(", ") + (p.authors.length > 6 ? " et al." : "") || "Unknown authors";
       const long = p.abstract.length > 260;
+      const date = p.published && p.published !== "Unknown" ? p.published : (p.source || "Web");
       return `
       <article class="paper glass">
-        <div class="paper-top"><span class="paper-idx">[${i + 1}]</span><span class="paper-date">${esc(p.published)}</span></div>
+        <div class="paper-top"><span class="paper-idx">[${i + 1}]</span><span class="paper-date">${esc(date)}</span></div>
         <h3>${esc(p.title)}</h3>
         <p class="paper-authors">${esc(authors)}</p>
         ${p.categories.length ? `<div class="chips">${p.categories.map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div>` : ""}
